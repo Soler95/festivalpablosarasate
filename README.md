@@ -11,6 +11,7 @@ Web estática del Festival Internacional de Violín Pablo Sarasate (Pamplona, 8�
 | `dia.html` | `en/day.html` |
 | `edicionesanteriores.html` | `en/past-editions.html` |
 | `legal.html` | `en/legal.html` |
+| `condiciones.html` (→ `/condiciones`) | `en/terms.html` (→ `/en/terms`) |
 
 ## Cosas que se cambian a menudo
 
