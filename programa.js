@@ -6,7 +6,7 @@
    SHEET_CSV_URL: en Google Sheets → Archivo → Compartir →
    Publicar en la web → elige la pestaña → formato CSV → Publicar.
    Pega aquí la URL que te da. Mientras esté vacía, la web muestra
-   «Programa próximamente» (nunca eventos inventados).
+   el programa escrito más abajo en PROGRAMA.
 
    Para probar el diseño con eventos de ejemplo, añade ?demo a la
    dirección: index.html?demo
@@ -16,7 +16,7 @@
    fecha: 2027-03-08 o 08/03/2027 · hora: 19:30
    entradas: enlace de venta (si está vacío no aparece el botón)
    descripcion: opcional, texto o programa de la obra
-   Opcional para la web en inglés: title_en | type_en | price_en | description_en
+   Opcional para la web en inglés: title_en | artists_en | type_en | price_en | description_en
 
    FORM_URL: enlace del Google Form de inscripción a las masterclasses.
    FORM_OPEN / FORM_CLOSE: el botón solo lleva al formulario entre estas
@@ -29,14 +29,29 @@ const CONFIG = {
   FORM_OPEN: '2026-12-07T00:00:00+01:00',
   FORM_CLOSE: '2027-01-21T00:00:00+01:00',
   START: '2027-03-08',
-  DAYS: 7
+  DAYS: 6
 };
+
+/* Programa 2027 (se usa mientras SHEET_CSV_URL esté vacía).
+   Para añadir lugar, artistas o enlace de entradas, rellena esos campos. */
+const PROGRAMA = [
+  {fecha:'2027-03-08',hora:'',titulo:'Masterclasses de violín',title_en:'Violin masterclasses',artistas:'Miguel Colom',lugar:'',tipo:'Masterclass',type_en:'Masterclass'},
+  {fecha:'2027-03-08',hora:'19:00',titulo:'Presentación y apertura del festival',title_en:'Festival presentation and opening',artistas:'',lugar:'',tipo:'Apertura',type_en:'Opening'},
+  {fecha:'2027-03-09',hora:'',titulo:'Masterclasses de violín',title_en:'Violin masterclasses',artistas:'Miguel Colom',lugar:'',tipo:'Masterclass',type_en:'Masterclass'},
+  {fecha:'2027-03-09',hora:'19:00',titulo:'Concierto de alumnos',title_en:'Student concert',artistas:'Alumnos del festival',artists_en:'Festival students',lugar:'',tipo:'Concierto',type_en:'Concert'},
+  {fecha:'2027-03-10',hora:'',titulo:'Masterclasses de violín',title_en:'Violin masterclasses',artistas:'Miguel Colom',lugar:'',tipo:'Masterclass',type_en:'Masterclass'},
+  {fecha:'2027-03-10',hora:'19:00',titulo:'Concierto por el cumpleaños de Sarasate',title_en:'Sarasate birthday concert',artistas:'',lugar:'',tipo:'Concierto',type_en:'Concert',descripcion:'Pablo Sarasate nació en Pamplona el 10 de marzo de 1844.',description_en:'Pablo Sarasate was born in Pamplona on 10 March 1844.'},
+  {fecha:'2027-03-11',hora:'',titulo:'Masterclasses de violín',title_en:'Violin masterclasses',artistas:'Miguel Colom',lugar:'',tipo:'Masterclass',type_en:'Masterclass'},
+  {fecha:'2027-03-12',hora:'',titulo:'Masterclasses de violín',title_en:'Violin masterclasses',artistas:'Miguel Colom',lugar:'',tipo:'Masterclass',type_en:'Masterclass'},
+  {fecha:'2027-03-12',hora:'19:30',titulo:'Segundo concierto',title_en:'Second concert',artistas:'',lugar:'',tipo:'Concierto',type_en:'Concert'},
+  {fecha:'2027-03-13',hora:'12:30',titulo:'Concierto final de alumnos',title_en:'Final student concert',artistas:'Alumnos del festival',artists_en:'Festival students',lugar:'Casino Pamplona',tipo:'Concierto',type_en:'Concert'}
+];
 
 /* Eventos de ejemplo: solo se muestran con ?demo en la dirección */
 const SAMPLE = [
   {fecha:'2027-03-08',hora:'20:00',titulo:'Concierto inaugural',artistas:'Miguel Colom',lugar:'Catedral de Pamplona',tipo:'Concierto',precio:'',entradas:'',descripcion:''},
   {fecha:'2027-03-09',hora:'10:00',titulo:'Clase magistral de violín',artistas:'Miguel Colom',lugar:'Conservatorio Pablo Sarasate',tipo:'Clase magistral',precio:'Entrada libre',entradas:'',descripcion:''},
-  {fecha:'2027-03-10',hora:'19:30',titulo:'Recital de cámara',artistas:'Alumnos del festival',lugar:'Civivox',tipo:'Concierto',precio:'',entradas:'',descripcion:''},
+  {fecha:'2027-03-10',hora:'19:30',titulo:'Recital de cámara',artistas:'Alumnos del festival',artists_en:'Festival students',lugar:'Civivox',tipo:'Concierto',precio:'',entradas:'',descripcion:''},
   {fecha:'2027-03-14',hora:'19:00',titulo:'Concierto de clausura',artistas:'Miguel Colom y alumnos del festival',lugar:'Catedral de Pamplona',tipo:'Concierto',precio:'',entradas:'',descripcion:''}
 ];
 
@@ -52,7 +67,7 @@ const Programa = (() => {
       dayOf:(i,n)=>`Día ${i} de ${n} del festival`, tickets:'Entradas',
       emptyDay:'No hay eventos programados este día.', seeRest:'Ver el resto del programa',
       pendingDay:'El programa de este día se publicará próximamente.', backProgram:'Volver al festival',
-      title:'Festival Pablo Sarasate'
+      title:'Festival Pablo Sarasate', allDay:'Todo el día'
     },
     en: {
       DOW:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
@@ -63,7 +78,7 @@ const Programa = (() => {
       dayOf:(i,n)=>`Day ${i} of ${n}`, tickets:'Tickets',
       emptyDay:'No events are scheduled on this day.', seeRest:'See the rest of the programme',
       pendingDay:'The programme for this day will be announced soon.', backProgram:'Back to the festival',
-      title:'Pablo Sarasate Festival'
+      title:'Pablo Sarasate Festival', allDay:'All day'
     }
   };
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -89,7 +104,7 @@ const Programa = (() => {
     return rows.map(r => { const o = {}; for (const k in r) o[norm(k)] = String(r[k] ?? '').trim(); return o; })
       .map(o => ({fecha:o.fecha, hora:o.hora,
                   titulo:(en && o.titleen) || o.titulo || o.evento,
-                  artistas:o.artistas || o.artista,
+                  artistas:(en && o.artistsen) || o.artistas || o.artista,
                   lugar:o.lugar || o.sede,
                   tipo:(en && o.typeen) || o.tipo || o.categoria,
                   precio:(en && o.priceen) || o.precio,
@@ -103,7 +118,7 @@ const Programa = (() => {
   /* cb(events, status) · status: 'live' | 'demo' | 'pending' */
   function load(cb){
     if (/[?&]demo\b/.test(location.search)) { cb(clean(SAMPLE), 'demo'); return; }
-    const pending = () => cb([], 'pending');
+    const pending = () => { const rows = clean(PROGRAMA); rows.length ? cb(rows, 'live') : cb([], 'pending'); };
     if (!CONFIG.SHEET_CSV_URL || !window.Papa) { pending(); return; }
     const url = CONFIG.SHEET_CSV_URL + (CONFIG.SHEET_CSV_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
     Papa.parse(url, {

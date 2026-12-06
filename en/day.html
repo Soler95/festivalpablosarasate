@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Daily programme · Pablo Sarasate Festival</title>
-<meta name="description" content="Daily programme of the Pablo Sarasate International Violin Festival, Pamplona, 8 – 14 March 2027.">
+<meta name="description" content="Daily programme of the Pablo Sarasate International Violin Festival, Pamplona, 8 – 13 March 2027.">
 <meta name="theme-color" content="#141312">
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pablo Sarasate International Violin Festival">
 <meta property="og:title" content="Daily programme · Pablo Sarasate Festival">
-<meta property="og:description" content="Daily programme of the Pablo Sarasate International Violin Festival, Pamplona, 8 – 14 March 2027.">
+<meta property="og:description" content="Daily programme of the Pablo Sarasate International Violin Festival, Pamplona, 8 – 13 March 2027.">
 <meta property="og:image" content="../og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=20261206">
+<link rel="stylesheet" href="../style.css?v=20261206b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -74,7 +74,7 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <img src="../logo.png" alt="" width="52" height="49">
-        <div><b>Pablo Sarasate International Violin Festival</b><p>Second edition · Pamplona, 8 – 14 March 2027</p></div>
+        <div><b>Pablo Sarasate International Violin Festival</b><p>Second edition · Pamplona, 8 – 13 March 2027</p></div>
       </div>
       <div>
         <span class="label">Festival</span>
@@ -101,7 +101,7 @@
   </div>
 </footer>
 <script src="../vendor/papaparse.min.js"></script>
-<script src="../programa.js?v=20261206"></script>
+<script src="../programa.js?v=20261206b"></script>
 <script>
 const P = Programa, t = P.t;
 let EVENTS = [], STATUS = 'pending';
@@ -125,7 +125,7 @@ function render(){
   }).join('');
 
   document.getElementById('events').innerHTML = evs.length ? evs.map(e => `<li class="ev">
-      <div class="d"><b>${P.esc(e.hora)}</b></div>
+      <div class="d"><b>${P.esc(e.hora || t.allDay)}</b></div>
       <div class="info">
         ${e.tipo ? `<div class="tipo">${P.esc(e.tipo)}</div>` : ''}
         <h2>${P.esc(e.titulo)}</h2>
