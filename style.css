@@ -76,6 +76,12 @@ p{text-wrap:pretty}
 .menu .lang a{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
 .menu .lang a:hover{color:var(--accent)}
 .menu .btn{padding:10px 18px}
+/* Encabezado más ancho: logo a la izquierda, botones a la derecha */
+.nav .wrap{max-width:none;padding-inline:clamp(20px,3.2vw,56px)}
+.nav-ctas{display:flex;gap:10px}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu .btn-line[aria-current="page"]{background:var(--ink);color:var(--bg)}
 .sub{position:absolute;top:calc(100% + 12px);left:-16px;min-width:220px;background:var(--bg);border:1px solid var(--line);list-style:none;margin:0;padding:8px 0;box-shadow:0 12px 32px rgb(0 0 0 / .08)}
 .menu .sub a{display:block;padding:10px 16px}
 .sub .label{padding:8px 16px 4px;display:block;font-size:11px}
@@ -405,6 +411,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
   .menu > li:last-child{border:0;padding-top:16px}
   .menu a:not(.btn),.menu button{display:block;padding:14px 0;width:100%;text-align:left}
   .menu .btn{width:100%}
+  .nav-ctas{flex-direction:column}
   .sub{position:static;box-shadow:none;border:0;padding:0 0 8px 12px;min-width:0;background:transparent}
   .burger{display:block}
 }
@@ -478,3 +485,27 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 .prog-day-head .label{flex-basis:100%}
 .prog-day-head h2{font-size:clamp(28px,3.2vw,40px);line-height:1.1;margin:0}
 .prog-day-head .link{margin-left:auto;font-size:14px}
+
+/* Conciertos */
+.concerts{list-style:none;margin:0;padding:0;display:grid;gap:clamp(16px,2vw,24px)}
+.concert{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:clamp(20px,3vw,44px);align-items:center;background:var(--bg-alt);padding:clamp(24px,3vw,40px);border-left:3px solid var(--accent)}
+.concert .c-date{text-align:left}
+.concert .c-date .dow{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.concert .c-date .num{display:block;font-family:var(--font-display);font-size:clamp(56px,6vw,76px);line-height:.95;margin:4px 0 2px}
+.concert .c-date .mon{display:block;font-size:14px;color:var(--muted)}
+.concert .tipo{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.concert h2{font-size:clamp(26px,2.8vw,36px);line-height:1.12;margin:6px 0 10px}
+.concert p{margin:0;color:var(--muted)}
+.concert .who{color:var(--ink);font-size:16px}
+.concert .desc{margin-top:10px;color:var(--ink);max-width:60ch}
+.concert .c-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px;color:var(--muted)}
+.concert .c-meta b{color:var(--ink);font-weight:600}
+.concert .c-buy{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.concert .c-buy .price{font-weight:600}
+.concert .c-buy .soon{font-size:13px;color:var(--muted)}
+@media (max-width:720px){
+  .concert{grid-template-columns:auto 1fr;align-items:start}
+  .concert .c-date .num{font-size:52px}
+  .concert .c-buy{grid-column:1/-1;align-items:stretch;text-align:left}
+  .concert .c-buy .btn{width:100%}
+}
