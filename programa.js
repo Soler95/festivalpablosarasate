@@ -27,7 +27,7 @@ const CONFIG = {
   SHEET_CSV_URL: '',
   HERO_IMAGE: 'https://commons.wikimedia.org/wiki/Special:FilePath/WP_Pablo_de_Sarasate.jpg',
   FORM_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSeJcrgh32bd789KvqCN0k9nng8CmePbN8rouzcZu8GJLcrcqg/viewform',
-  FORM_OPEN: '2026-12-07T00:00:00+01:00',
+  FORM_OPEN: '2026-12-06T00:00:00+01:00',
   FORM_CLOSE: '2027-01-21T00:00:00+01:00',
   START: '2027-03-08',
   DAYS: 6
