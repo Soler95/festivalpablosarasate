@@ -49,10 +49,10 @@ const PROGRAMA = [
 
 /* Eventos de ejemplo: solo se muestran con ?demo en la dirección */
 const SAMPLE = [
-  {fecha:'2027-03-08',hora:'20:00',titulo:'Concierto inaugural',artistas:'Miguel Colom',lugar:'Catedral de Pamplona',tipo:'Concierto',precio:'',entradas:'',descripcion:''},
+  {fecha:'2027-03-08',hora:'20:00',titulo:'Concierto inaugural',artistas:'Miguel Colom',lugar:'Conservatorio Pablo Sarasate',tipo:'Concierto',precio:'',entradas:'',descripcion:''},
   {fecha:'2027-03-09',hora:'10:00',titulo:'Clase magistral de violín',artistas:'Miguel Colom',lugar:'Conservatorio Pablo Sarasate',tipo:'Clase magistral',precio:'Entrada libre',entradas:'',descripcion:''},
-  {fecha:'2027-03-10',hora:'19:30',titulo:'Recital de cámara',artistas:'Alumnos del festival',artists_en:'Festival students',lugar:'Civivox',tipo:'Concierto',precio:'',entradas:'',descripcion:''},
-  {fecha:'2027-03-14',hora:'19:00',titulo:'Concierto de clausura',artistas:'Miguel Colom y alumnos del festival',lugar:'Catedral de Pamplona',tipo:'Concierto',precio:'',entradas:'',descripcion:''}
+  {fecha:'2027-03-10',hora:'19:30',titulo:'Recital de cámara',artistas:'Alumnos del festival',artists_en:'Festival students',lugar:'Conservatorio Pablo Sarasate',tipo:'Concierto',precio:'',entradas:'',descripcion:''},
+  {fecha:'2027-03-14',hora:'19:00',titulo:'Concierto de clausura',artistas:'Miguel Colom y alumnos del festival',lugar:'Conservatorio Pablo Sarasate',tipo:'Concierto',precio:'',entradas:'',descripcion:''}
 ];
 
 const Programa = (() => {
