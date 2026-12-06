@@ -44,7 +44,7 @@ const PROGRAMA = [
   {fecha:'2027-03-10',hora:'19:00',titulo:'Concierto por el cumpleaños de Sarasate',title_en:'Sarasate birthday concert',artistas:'',lugar:'',tipo:'Concierto',type_en:'Concert',descripcion:'Pablo Sarasate nació en Pamplona el 10 de marzo de 1844.',description_en:'Pablo Sarasate was born in Pamplona on 10 March 1844.'},
   {fecha:'2027-03-11',hora:'',titulo:'Masterclasses de violín',title_en:'Violin masterclasses',artistas:'Miguel Colom',lugar:'',tipo:'Masterclass',type_en:'Masterclass'},
   {fecha:'2027-03-12',hora:'',titulo:'Masterclasses de violín',title_en:'Violin masterclasses',artistas:'Miguel Colom',lugar:'',tipo:'Masterclass',type_en:'Masterclass'},
-  {fecha:'2027-03-12',hora:'19:30',titulo:'Segundo concierto del profesorado',title_en:'Second faculty concert',artistas:'',lugar:'',tipo:'Concierto',type_en:'Concert'},
+  {fecha:'2027-03-11',hora:'19:30',titulo:'Segundo concierto del profesorado',title_en:'Second faculty concert',artistas:'',lugar:'',tipo:'Concierto',type_en:'Concert'},
   {fecha:'2027-03-13',hora:'12:30',titulo:'Concierto final de alumnos',title_en:'Final student concert',artistas:'Alumnos del festival',artists_en:'Festival students',lugar:'Casino Pamplona',tipo:'Concierto',type_en:'Concert'}
 ];
 
