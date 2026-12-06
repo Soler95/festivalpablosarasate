@@ -26,7 +26,7 @@ const CONFIG = {
   SHEET_CSV_URL: '',
   HERO_IMAGE: 'https://commons.wikimedia.org/wiki/Special:FilePath/WP_Pablo_de_Sarasate.jpg',
   FORM_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSeJcrgh32bd789KvqCN0k9nng8CmePbN8rouzcZu8GJLcrcqg/viewform',
-  FORM_OPEN: '2027-01-07T00:00:00+01:00',
+  FORM_OPEN: '2026-12-07T00:00:00+01:00',
   FORM_CLOSE: '2027-01-21T00:00:00+01:00',
   START: '2027-03-08',
   DAYS: 7
@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
       formBtn.textContent = closed
         ? (en ? 'Applications are closed' : 'Inscripción cerrada')
         : (notYet && CONFIG.FORM_URL)
-          ? (en ? 'Applications open on 7 January 2027' : 'Inscripción a partir del 7 de enero de 2027')
+          ? (en ? 'Applications open on 7 December 2026' : 'Inscripción a partir del 7 de diciembre de 2026')
           : formBtn.dataset.off;
       const hint = document.getElementById('formHint'); if (hint && !closed) hint.hidden = false;
     }
