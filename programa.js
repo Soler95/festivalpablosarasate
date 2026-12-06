@@ -19,11 +19,15 @@
    Opcional para la web en inglés: title_en | type_en | price_en | description_en
 
    FORM_URL: enlace del Google Form de inscripción a las masterclasses.
+   FORM_OPEN / FORM_CLOSE: el botón solo lleva al formulario entre estas
+   fechas (hora de Pamplona). Antes muestra «a partir del…», después «cerrada».
    ============================================================ */
 const CONFIG = {
   SHEET_CSV_URL: '',
   HERO_IMAGE: 'https://commons.wikimedia.org/wiki/Special:FilePath/WP_Pablo_de_Sarasate.jpg',
-  FORM_URL: '',
+  FORM_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSeJcrgh32bd789KvqCN0k9nng8CmePbN8rouzcZu8GJLcrcqg/viewform',
+  FORM_OPEN: '2027-01-07T00:00:00+01:00',
+  FORM_CLOSE: '2027-01-21T00:00:00+01:00',
   START: '2027-03-08',
   DAYS: 7
 };
@@ -145,12 +149,19 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Botón de inscripción (masterclasses) */
   const formBtn = document.getElementById('formBtn');
   if (formBtn) {
-    if (CONFIG.FORM_URL) formBtn.href = CONFIG.FORM_URL;
+    const now = new Date(), en = document.documentElement.lang === 'en';
+    const notYet = CONFIG.FORM_OPEN && now < new Date(CONFIG.FORM_OPEN);
+    const closed = CONFIG.FORM_CLOSE && now >= new Date(CONFIG.FORM_CLOSE);
+    if (CONFIG.FORM_URL && !notYet && !closed) formBtn.href = CONFIG.FORM_URL;
     else {
       formBtn.removeAttribute('href'); formBtn.removeAttribute('target');
       formBtn.classList.add('is-off'); formBtn.setAttribute('aria-disabled', 'true');
-      formBtn.textContent = formBtn.dataset.off;
-      const hint = document.getElementById('formHint'); if (hint) hint.hidden = false;
+      formBtn.textContent = closed
+        ? (en ? 'Applications are closed' : 'Inscripción cerrada')
+        : (notYet && CONFIG.FORM_URL)
+          ? (en ? 'Applications open on 7 January 2027' : 'Inscripción a partir del 7 de enero de 2027')
+          : formBtn.dataset.off;
+      const hint = document.getElementById('formHint'); if (hint && !closed) hint.hidden = false;
     }
   }
 });
