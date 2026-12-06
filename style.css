@@ -201,7 +201,7 @@ a.daycard:hover :is(.count,.dc-go),a.daycard:focus-visible :is(.count,.dc-go){co
 .ev .d b{font-family:var(--font-display);font-weight:400;font-size:34px;line-height:1;display:block;font-variant-numeric:tabular-nums}
 .ev .info{min-width:0}
 .ev .tipo{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--accent)}
-.ev h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin:6px 0 8px}
+.ev h2,.ev h3{font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin:6px 0 8px}
 .ev p{margin:0;color:var(--muted);font-size:15px}
 .ev .who{color:var(--ink);font-size:16px}
 .ev .where{margin-top:2px}
@@ -469,3 +469,12 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
   .sponsors-in{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:22px 24px}
   .sponsors img{height:38px}.sponsors .sp-lk{height:30px}.sponsors .sp-nh{height:34px}.sponsors .sp-cpms{height:auto;width:100%;max-width:200px}
 }
+
+/* Programa completo */
+.prog-all{margin:28px 0 0;display:flex;justify-content:center}
+.prog-day{padding:clamp(40px,4.5vw,64px) 0 0;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.prog-day:first-child{padding-top:0}
+.prog-day-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
+.prog-day-head .label{flex-basis:100%}
+.prog-day-head h2{font-size:clamp(28px,3.2vw,40px);line-height:1.1;margin:0}
+.prog-day-head .link{margin-left:auto;font-size:14px}
