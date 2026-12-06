@@ -425,3 +425,15 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.nav,.promo,.hero-actions,footer{display:none}.hero{min-height:0;color:#000;background:none}.hero::after,.hero img{display:none}}
+
+/* Franja de patrocinadores bajo el aviso de masterclasses */
+.sponsors{background:var(--bg);border-bottom:1px solid var(--line);padding:clamp(18px,2.6vw,26px) 0}
+.sponsors-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px}
+.sp{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}
+.sp-name{font-family:var(--font-display);font-size:clamp(17px,1.6vw,20px);line-height:1.2}
+.sp img{display:block;width:auto;max-width:100%;object-fit:contain;object-position:left center}
+.sp .sp-lk,.sp .sp-nh{height:34px}
+.sp .sp-cpms{width:100%;max-width:230px;height:auto}
+/* El logo del Conservatorio es negro: en modo oscuro se invierte a blanco */
+.sp .sp-cpms,.partners .logo-cpms{filter:var(--emblem-filter)}
+@media (max-width:720px){.sponsors-in{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}}
