@@ -219,6 +219,15 @@ a.daycard:hover :is(.count,.dc-go),a.daycard:focus-visible :is(.count,.dc-go){co
 .artist .role{font-family:var(--font-display);font-style:italic;font-size:clamp(18px,1.6vw,21px);margin:0 0 22px;color:var(--ink)}
 .artist p{margin:0 0 16px;max-width:56ch}
 .artist .link{margin-top:auto;padding-top:12px}
+/* Artista destacado: foto + biografía */
+.artist-feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding:0}
+.artist-photo{margin:0;min-height:100%;background:#2a2624}
+.artist-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;aspect-ratio:4/5}
+.artist-body{display:flex;flex-direction:column;padding:clamp(28px,4vw,56px)}
+.artist-body p{max-width:62ch}
+.artist-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin:10px 0 22px;padding-top:20px;border-top:1px solid var(--line)}
+.artist-facts dt{font-family:var(--font-display);font-size:20px;line-height:1.15;margin-bottom:6px}
+.artist-facts dd{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
 
 /* ── Ediciones anteriores ── */
 .edition{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,5vw,72px);padding-top:28px;border-top:1px solid var(--ink)}
@@ -392,6 +401,9 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 @media (max-width:980px){
   .about,.edition{grid-template-columns:1fr}
   .artists{grid-template-columns:1fr}
+  .artist-feature{grid-template-columns:1fr}
+  .artist-photo img{aspect-ratio:4/4.4}
+  .artist-facts{grid-template-columns:1fr}
   .info-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr 1fr}
   .foot-grid > :first-child{grid-column:1 / -1}

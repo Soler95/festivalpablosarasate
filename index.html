@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261206i">
+<link rel="stylesheet" href="style.css?v=20261206j">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -181,12 +181,22 @@
         <div><div class="label">Edición 2027</div><h2>Artistas invitados</h2></div>
       </div>
       <div class="artists">
-        <!-- Cuando haya fotos: añade <img src="fotos/miguel-colom.jpg" alt="Miguel Colom"> al principio de cada <article> -->
-        <article class="artist">
-          <span class="instr">Violín</span>
-          <h3>Miguel Colom</h3>
-          <p class="role">Solista y docente de la Escuela Superior de Música Reina Sofía</p>
-          <p>Miguel Colom es solista y docente de la Escuela Superior de Música Reina Sofía. Durante el festival actuará en concierto e impartirá clases magistrales a los alumnos del festival.</p>
+        <article class="artist artist-feature">
+          <figure class="artist-photo"><img src="fotos/miguel-colom.jpg" alt="El violinista Miguel Colom" width="960" height="1200" loading="lazy"></figure>
+          <div class="artist-body">
+            <span class="instr">Violín · Profesor de las masterclasses</span>
+            <h3>Miguel Colom</h3>
+            <p class="role">Solista y docente de la Escuela Superior de Música Reina Sofía</p>
+            <p>Formado en la Escuela Superior de Música Reina Sofía con Rainer Schmidt y en Berlín con Antje Weithaas y Nora Chastain, Miguel Colom compagina la carrera de solista con la música de cámara y la docencia. Ha tocado como solista con la Konzerthausorchester Berlin, la Kölner Kammerorchester y la Real Orquesta Sinfónica de Sevilla, entre otras, y ha actuado en el Carnegie Hall de Nueva York como ganador del Orpheus Award.</p>
+            <p>Es miembro del Trío VibrArt, con Juan Pérez Floristán y Fernando Arias, y orquestas como la Konzerthausorchester Berlin, la NDR Radiophilharmonie o la Wiener Symphoniker lo invitan con regularidad como concertino. Desde 2021 es profesor en la Escuela Superior de Música Reina Sofía y enseña también en la Escuela de Estudios Orquestales Barenboim-Said.</p>
+            <p>Durante el festival impartirá las masterclasses de violín y actuará en concierto.</p>
+            <dl class="artist-facts">
+              <div><dt>Carnegie Hall</dt><dd>Orpheus Award, Manhattan International Competition 2021</dd></div>
+              <div><dt>Primer premio</dt><dd>Concurso de Violín Ibolyka Gyarfas, Berlín</dd></div>
+              <div><dt>Desde 2021</dt><dd>Profesor en la Escuela Superior de Música Reina Sofía</dd></div>
+            </dl>
+            <a class="link" href="https://www.miguelcolom.es/es.html" target="_blank" rel="noopener">Web de Miguel Colom <span aria-hidden="true">→</span></a>
+          </div>
         </article>
       </div>
     </div>
@@ -251,7 +261,7 @@
   </div>
 </footer>
 <script src="vendor/papaparse.min.js"></script>
-<script src="programa.js?v=20261206i"></script>
+<script src="programa.js?v=20261206j"></script>
 <script>
 /* Tarjetas de días. Sin programa publicado: tira compacta de fechas y aviso. */
 function renderDays(events, status){
