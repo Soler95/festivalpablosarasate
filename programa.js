@@ -21,6 +21,7 @@
    FORM_URL: enlace del Google Form de inscripción a las masterclasses.
    FORM_OPEN / FORM_CLOSE: el botón solo lleva al formulario entre estas
    fechas (hora de Pamplona). Antes muestra «a partir del…», después «cerrada».
+   Para probarlo antes de la apertura: inscripcion.html?prueba
    ============================================================ */
 const CONFIG = {
   SHEET_CSV_URL: '',
@@ -167,7 +168,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const now = new Date(), en = document.documentElement.lang === 'en';
     const notYet = CONFIG.FORM_OPEN && now < new Date(CONFIG.FORM_OPEN);
     const closed = CONFIG.FORM_CLOSE && now >= new Date(CONFIG.FORM_CLOSE);
-    if (CONFIG.FORM_URL && !notYet && !closed) formBtn.href = CONFIG.FORM_URL;
+    /* Modo de prueba: añade ?prueba a la dirección para usar el botón antes de la apertura */
+    const test = /[?&]prueba\b/.test(location.search);
+    if (CONFIG.FORM_URL && ((!notYet && !closed) || test)) formBtn.href = CONFIG.FORM_URL;
     else {
       formBtn.removeAttribute('href'); formBtn.removeAttribute('target');
       formBtn.classList.add('is-off'); formBtn.setAttribute('aria-disabled', 'true');
