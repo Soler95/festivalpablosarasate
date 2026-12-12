@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=20261206t">
+<link rel="stylesheet" href="../style.css?v=20261212a">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -260,7 +260,7 @@
   </div>
 </footer>
 <script src="../vendor/papaparse.min.js"></script>
-<script src="../programa.js?v=20261206t"></script>
+<script src="../programa.js?v=20261212a"></script>
 <script>
 /* Tarjetas de días. Sin programa publicado: tira compacta de fechas y aviso. */
 function renderDays(events, status){
@@ -272,7 +272,7 @@ function renderDays(events, status){
     if (pending) return `<li><div class="daycard">${date}</div></li>`;
     const evs = P.forDay(events, P.iso(d));
     const items = evs.length
-      ? '<ul>' + evs.slice(0,3).map(e => `<li><time>${P.esc(e.hora || t.allDay)}</time> ${P.esc(e.titulo)}</li>`).join('') + (evs.length > 3 ? `<li class="more">+${evs.length-3} ${t.more}</li>` : '') + '</ul>'
+      ? '<ul>' + evs.slice(0,3).map(e => `<li>${P.when(e) ? `<time>${P.esc(P.when(e))}</time> ` : ''}${P.esc(e.titulo)}</li>`).join('') + (evs.length > 3 ? `<li class="more">+${evs.length-3} ${t.more}</li>` : '') + '</ul>'
       : `<p class="none">${t.none}</p>`;
     const count = evs.length ? `${evs.length} ${evs.length === 1 ? t.event : t.events}` : '';
     return `<li><a class="daycard${evs.length ? '' : ' is-empty'}" href="${P.dayUrl(d)}">

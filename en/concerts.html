@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=20261206t">
+<link rel="stylesheet" href="../style.css?v=20261212a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -99,7 +99,7 @@
   </div>
 </footer>
 <script src="../vendor/papaparse.min.js"></script>
-<script src="../programa.js?v=20261206t"></script>
+<script src="../programa.js?v=20261212a"></script>
 <script>
 const P = Programa, t = P.t;
 const H = {soon:'Tickets coming soon',venueTbc:'Venue to be confirmed',none:'Concerts will be announced soon.'};
@@ -114,7 +114,7 @@ function render(events, status){
         ${e.tipo ? `<div class="tipo">${P.esc(e.tipo)}</div>` : ''}
         <h2>${P.esc(e.titulo)}</h2>
         ${e.artistas ? `<p class="who">${P.esc(e.artistas)}</p>` : ''}
-        <p class="c-meta"><span><b>${P.esc(e.hora || t.allDay)}</b></span><span>${P.esc(e.lugar || H.venueTbc)}</span></p>
+        <p class="c-meta">${P.when(e) ? `<span><b>${P.esc(P.when(e))}</b></span>` : ''}<span>${P.esc(e.lugar || H.venueTbc)}</span></p>
         ${e.descripcion ? `<p class="desc">${P.esc(e.descripcion)}</p>` : ''}
       </div>
       <div class="c-buy">${e.precio ? `<span class="price">${P.esc(e.precio)}</span>` : ''}${e.entradas ? `<a class="btn" href="${P.esc(e.entradas)}" target="_blank" rel="noopener">${t.tickets}</a>` : `<span class="soon">${H.soon}</span>`}</div>

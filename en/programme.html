@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=20261206t">
+<link rel="stylesheet" href="../style.css?v=20261212a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -99,13 +99,13 @@
   </div>
 </footer>
 <script src="../vendor/papaparse.min.js"></script>
-<script src="../programa.js?v=20261206t"></script>
+<script src="../programa.js?v=20261212a"></script>
 <script>
 const P = Programa, t = P.t;
 const H = {only:'See this day only'};
 function evHtml(e){
   return `<li class="ev">
-      <div class="d"><b>${P.esc(e.hora || t.allDay)}</b></div>
+      <div class="d"><b>${P.esc(P.when(e))}</b></div>
       <div class="info">
         ${e.tipo ? `<div class="tipo">${P.esc(e.tipo)}</div>` : ''}
         <h3>${P.esc(e.titulo)}</h3>

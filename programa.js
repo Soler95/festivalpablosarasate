@@ -37,15 +37,15 @@ const CONFIG = {
    Para añadir lugar, artistas o enlace de entradas, rellena esos campos. */
 const PROGRAMA = [
   {fecha:'2027-03-08',hora:'',titulo:'Masterclasses de violín',title_en:'Violin masterclasses',artistas:'Miguel Colom',lugar:'',tipo:'Masterclass',type_en:'Masterclass'},
-  {fecha:'2027-03-08',hora:'19:00',titulo:'Presentación y apertura del festival',title_en:'Festival presentation and opening',artistas:'',lugar:'',tipo:'Apertura',type_en:'Opening'},
+  {fecha:'2027-03-08',hora:'',titulo:'Presentación y apertura del festival',title_en:'Festival presentation and opening',artistas:'',lugar:'',tipo:'Apertura',type_en:'Opening'},
   {fecha:'2027-03-09',hora:'',titulo:'Masterclasses de violín',title_en:'Violin masterclasses',artistas:'Miguel Colom',lugar:'',tipo:'Masterclass',type_en:'Masterclass'},
-  {fecha:'2027-03-09',hora:'19:00',titulo:'Concierto de alumnos',title_en:'Student concert',artistas:'Alumnos del festival',artists_en:'Festival students',lugar:'',tipo:'Concierto',type_en:'Concert'},
+  {fecha:'2027-03-09',hora:'',titulo:'Concierto de alumnos',title_en:'Student concert',artistas:'Alumnos del festival',artists_en:'Festival students',lugar:'',tipo:'Concierto',type_en:'Concert'},
   {fecha:'2027-03-10',hora:'',titulo:'Masterclasses de violín',title_en:'Violin masterclasses',artistas:'Miguel Colom',lugar:'',tipo:'Masterclass',type_en:'Masterclass'},
-  {fecha:'2027-03-10',hora:'19:00',titulo:'Concierto por el cumpleaños de Sarasate',title_en:'Sarasate birthday concert',artistas:'',lugar:'',tipo:'Concierto',type_en:'Concert',descripcion:'Pablo Sarasate nació en Pamplona el 10 de marzo de 1844.',description_en:'Pablo Sarasate was born in Pamplona on 10 March 1844.'},
+  {fecha:'2027-03-10',hora:'',titulo:'Concierto por el cumpleaños de Sarasate',title_en:'Sarasate birthday concert',artistas:'',lugar:'',tipo:'Concierto',type_en:'Concert',descripcion:'Pablo Sarasate nació en Pamplona el 10 de marzo de 1844.',description_en:'Pablo Sarasate was born in Pamplona on 10 March 1844.'},
   {fecha:'2027-03-11',hora:'',titulo:'Masterclasses de violín',title_en:'Violin masterclasses',artistas:'Miguel Colom',lugar:'',tipo:'Masterclass',type_en:'Masterclass'},
   {fecha:'2027-03-12',hora:'',titulo:'Masterclasses de violín',title_en:'Violin masterclasses',artistas:'Miguel Colom',lugar:'',tipo:'Masterclass',type_en:'Masterclass'},
-  {fecha:'2027-03-11',hora:'19:30',titulo:'Segundo concierto del profesorado',title_en:'Second faculty concert',artistas:'',lugar:'',tipo:'Concierto',type_en:'Concert'},
-  {fecha:'2027-03-13',hora:'12:30',titulo:'Concierto final de alumnos',title_en:'Final student concert',artistas:'Alumnos del festival',artists_en:'Festival students',lugar:'Casino Pamplona',tipo:'Concierto',type_en:'Concert'}
+  {fecha:'2027-03-11',hora:'',titulo:'Segundo concierto del profesorado',title_en:'Second faculty concert',artistas:'',lugar:'',tipo:'Concierto',type_en:'Concert'},
+  {fecha:'2027-03-13',hora:'',titulo:'Concierto final de alumnos',title_en:'Final student concert',artistas:'Alumnos del festival',artists_en:'Festival students',lugar:'Casino Pamplona',tipo:'Concierto',type_en:'Concert'}
 ];
 
 /* Eventos de ejemplo: solo se muestran con ?demo en la dirección */
@@ -132,7 +132,9 @@ const Programa = (() => {
   const forDay = (events, key) => events.filter(e => iso(e.date) === key);
   const dayUrl = d => t.dayPage + (/[?&]demo\b/.test(location.search) ? '?demo' : '') + '#' + iso(d);
 
-  return {LANG, t, DOW:t.DOW, MES:t.MES, iso, parseDate, esc, cap, longDate, days, load, forDay, dayUrl};
+  /* Hora a mostrar: la del evento; si no hay, «Todo el día» solo para masterclasses */
+  const when = e => e.hora || (/masterclass/i.test(e.tipo || '') ? t.allDay : '');
+  return {LANG, t, DOW:t.DOW, MES:t.MES, iso, parseDate, esc, cap, longDate, days, load, forDay, dayUrl, when};
 })();
 
 /* Menú, selector de idioma y foto de portada (común a todas las páginas) */
