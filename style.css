@@ -151,9 +151,9 @@ p{text-wrap:pretty}
 .promo:focus-visible{outline-offset:-4px;outline-color:var(--accent-ink)}
 
 /* ── Secciones ── */
-section{padding-block:clamp(64px,8vw,112px)}
+section{padding-block:clamp(48px,6vw,84px)}
 section.alt{background:var(--bg-alt)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px 24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px 24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,36px)}
 .sec-head h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08}
 .sec-head .label + h2{margin-top:10px}
 .sec-sub{margin:0;color:var(--muted);max-width:44ch}
@@ -163,14 +163,15 @@ section.alt{background:var(--bg-alt)}
 .about h2{font-size:clamp(32px,3.8vw,50px);line-height:1.08;margin-top:10px}
 .about .text p{margin:0 0 18px;max-width:62ch}
 .about .text p:first-child{font-family:var(--font-display);font-size:clamp(20px,1.9vw,24px);line-height:1.45}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(40px,5vw,64px) 0 0;border-top:1px solid var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(32px,4vw,48px) 0 0;border-top:1px solid var(--ink)}
 .facts div{padding:18px 18px 0 0}
 .facts dt{font-family:var(--font-display);font-size:clamp(36px,4vw,54px);line-height:1;font-variant-numeric:lining-nums}
 .facts dd{margin:8px 0 0;color:var(--muted);font-size:14px}
-.sarasate{margin-top:clamp(40px,5vw,64px);padding:clamp(24px,3vw,36px);background:var(--bg-alt);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
-.sarasate img{width:72px;filter:var(--emblem-filter)}
-.sarasate h3{font-size:22px;margin:6px 0 8px}
-.sarasate p{margin:0;color:var(--muted);max-width:70ch}
+.sarasate{margin-top:clamp(40px,5vw,64px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line);display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);align-items:center}
+.sarasate .s-mark{display:flex;align-items:center;gap:24px}
+.sarasate img{width:clamp(96px,10vw,132px);height:auto;filter:var(--emblem-filter)}
+.sarasate h3{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.15;margin:8px 0 0}
+.sarasate p{margin:0;font-family:var(--font-display);font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:62ch}
 
 /* ── Programa: tarjetas de días ── */
 .days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--line)}
@@ -438,8 +439,8 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
   .brand b{font-size:15px}
   .facts{grid-template-columns:1fr 1fr 1fr}
   .facts dd{font-size:13px}
-  .sarasate{grid-template-columns:1fr}
-  .sarasate img{width:56px}
+  .sarasate{grid-template-columns:1fr;gap:20px}
+  .sarasate img{width:80px}
   .ev{grid-template-columns:64px 1fr;gap:16px}
   .ev .d b{font-size:26px}
   .ev .buy{grid-column:2;text-align:left;flex-direction:row;align-items:center;gap:14px}
