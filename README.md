@@ -21,4 +21,4 @@ Web estática del Festival Internacional de Violín Pablo Sarasate (Pamplona, 8�
 - **Fotos de artistas:** ver el comentario en la sección `#artistas` de `index.html`.
 - **Aviso legal:** completa titular, NIF/CIF y domicilio en `legal.html` y `en/legal.html` (busca `todo`).
 
-Las tipografías (Source Serif 4, Instrument Sans) están en `fonts/` con licencia SIL OFL.
+Las tipografías (Abril Fatface, Libre Franklin) están en `fonts/` con licencia SIL OFL.

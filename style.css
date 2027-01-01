@@ -5,11 +5,10 @@
    ============================================================ */
 
 /* ── Fuentes (alojadas en /fonts, licencia SIL OFL) ── */
-@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2")}
-@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;font-display:swap;src:url(fonts/source-serif-4-latin-opsz-italic.woff2) format("woff2")}
-@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Abril Fatface";font-weight:400;font-display:swap;src:url(fonts/abril-fatface-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:400;font-display:swap;src:url(fonts/libre-franklin-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:600;font-display:swap;src:url(fonts/libre-franklin-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/libre-franklin-latin-400-italic.woff2) format("woff2")}
 
 :root{
   --bg:#ffffff;
@@ -21,8 +20,8 @@
   --accent-ink:#ffffff;
   --hero-fallback:#1d1a19;
   --emblem-filter:none;
-  --font-display:"Source Serif 4", "Iowan Old Style", Georgia, serif;
-  --font-body:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display:"Abril Fatface",Didot,"Bodoni MT",Georgia,serif;
+  --font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
   --wrap:1200px;
   --gutter:clamp(16px,4vw,48px);
   --nav-h:76px;
@@ -538,3 +537,31 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 .foot-mecna img{height:92px;width:auto;display:block}
 .foot-mecna p{margin:0;color:#d9d4ce;font-size:15px;line-height:1.5;text-wrap:balance}
 @media (max-width:640px){.sponsors .mecna img{height:104px}.mecna{gap:20px}}
+
+/* ── Tipografía 2027: Abril Fatface en títulos, Libre Franklin en textos ── */
+h1,h2,h3{font-weight:400}
+/* sin mayúsculas espaciadas */
+.label,.hero-text .when,.hero .theme .t-label,.dc-date .dow,.dc-body .count,.ev .tipo,.artist .instr,.daystrip a span,.keyfacts dt,.pricelist dd.tba,.terms-table thead th,.terms-table.is-wide td:nth-child(n+3)::before,.concert .c-date .dow,.concert .tipo{text-transform:none;letter-spacing:0;font-size:14px}
+.label::first-letter{text-transform:uppercase}
+/* portada */
+.hero-text .when{font-size:clamp(16px,1.5vw,19px)}
+.hero-text .when::before{display:none}
+.hero h1{font-weight:400;font-size:clamp(33px,4.1vw,58px);letter-spacing:-.005em;line-height:1.06;margin:14px 0 24px}
+.hero h1 em{font-style:normal;font-size:1.36em;line-height:1.02;margin-top:.06em}
+.hero .theme{padding-left:0;border-left:0}
+.hero .theme .t-label{font-size:15px;opacity:.85}
+.hero .theme em{font-style:normal;font-size:clamp(21px,2.1vw,28px)}
+/* textos de lectura: no en letra de cartel */
+.about .text p:first-child,.sarasate p,.mecna p,.artist .role,.past .role,.keyfacts dd,.brand span{font-family:var(--font-body);font-style:normal}
+.about .text p:first-child{font-size:clamp(19px,1.7vw,22px);line-height:1.5}
+.sarasate p{font-size:clamp(17px,1.4vw,19px)}
+.mecna p{font-size:clamp(17px,1.5vw,20px);line-height:1.4}
+.keyfacts dd{font-size:18px}
+.brand span{font-size:13px}.brand b{font-family:var(--font-display);font-weight:400;font-size:19px;letter-spacing:0}
+.mail{font-family:var(--font-body);font-size:clamp(18px,1.9vw,24px);font-weight:600}
+.hero .theme em{text-wrap:wrap}
+.artist .role{margin-top:8px;font-size:clamp(17px,1.5vw,20px)}
+.hero .theme .nw{display:inline-block}
+.promo strong{text-wrap:balance}
+.ev .d b{font-family:var(--font-body);font-weight:600;font-size:17px;line-height:1.3}
+.concert .c-date .dow::first-letter{text-transform:uppercase}
